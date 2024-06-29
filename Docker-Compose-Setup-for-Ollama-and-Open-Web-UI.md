@@ -34,7 +34,6 @@ OLLAMA_IMAGE=ollama/ollama
 
 # Open WEBUI
 OPEN_WEBUI_PORT=7070:8080
-OPEN_WEBUI_HOST=host.docker.internal:host-gateway
 OPEN_WEBUI_VOLUME=open-webui:/app/backend/data
 OPEN_WEBUI_CONTAINER_NAME=open-webui
 OPEN_WEBUI_IMAGE=ghcr.io/open-webui/open-webui:main
@@ -45,8 +44,6 @@ OPEN_WEBUI_IMAGE=ghcr.io/open-webui/open-webui:main
 The `docker-compose.yml` file defines the services and their configurations:
 
 ```yaml
-version: '3.8'
-
 services:
   ollama:
     image: ${OLLAMA_IMAGE}
@@ -65,7 +62,7 @@ services:
     ports:
       - ${OPEN_WEBUI_PORT}
     extra_hosts:
-      - "host.docker.internal:${OPEN_WEBUI_HOST}"
+      - "host.docker.internal:host-gateway"  # Replace `host-gateway` with the actual IP address
     depends_on:
       - ollama
     restart: unless-stopped
